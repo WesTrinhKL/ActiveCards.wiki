@@ -10,15 +10,17 @@
 | created_at | timestamp | NOT NULL | |
 | updated_at | timestamp | NOT NULL | |
 
-## Quiz Directory 📁
+## Quiz_Directory 📁
 | column name | data type | details | key |
 | ----------- | --------- | ------- | --- |
 | id | integer | NOT NULL | PK |
-| quiz_id | integer | NOT NULL | FK |
+| user_id | integer | NOT NULL | FK |
 | name | string | NULL | |
 | quiz_directory_id| integer | NOT NULL | FK |
 | created_at | timestamp | NOT NULL | |
 | updated_at | timestamp | NOT NULL | |
+- a `Quiz_Directory` belongs to and has many `quiz_directory_id`  
+- a `Quiz_Directory` belongs to `user_id`  
 
 ## Quiz 🗒
 | column name | data type | details | key |
@@ -26,11 +28,13 @@
 | id | integer | NOT NULL | PK |
 | title | string | NOT NULL | |
 | user_id | integer | NOT NULL | FK |
+| quiz_directory_id| integer | NOT NULL | FK |
 | created_at | timestamp | NOT NULL | |
 | updated_at | timestamp | NOT NULL | |
 
 ### SQLAlchemy Associations
 - a `Quiz` belongs to `user_id `  
+- a `Quiz` belongs to `quiz_directory_id`
 
 
 ## Quiz_Card
