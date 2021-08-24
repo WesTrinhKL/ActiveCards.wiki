@@ -55,8 +55,6 @@
 | quiz_id| integer | NOT NULL | FK |
 | card_number| integer| NOT NULL | |
 | question | string | NOT NULL| |
-| users_answer_mc| string | NULL| |
-| question | string | NULL| |
 | created_at | timestamp | NOT NULL | |
 | updated_at | timestamp | NOT NULL | |
 - a `Quiz_Card` belongs to `user_id `  
