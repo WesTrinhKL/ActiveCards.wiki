@@ -32,7 +32,7 @@
 - a `Quiz_Directory` belongs to `category_id`  
 - a `Quiz_Directory` belongs to `user_id`  
 
-## Quiz 🗒
+## Quiz (template) 🗒
 | column name | data type | details | key |
 | ----------- | --------- | ------- | --- |
 | id | integer | NOT NULL | PK |
