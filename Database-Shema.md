@@ -30,34 +30,36 @@
 | updated_at | timestamp | NOT NULL | |
 
 ### SQLAlchemy Associations
-- a `Quiz` has many `Quiz_Card`  
+- a `Quiz` belongs to `user_id `  
 
 
 ## Quiz_Card
 | column name | data type | details | key |
 | ----------- | --------- | ------- | --- |
 | id | integer | NOT NULL | PK |
+| user_id | integer | NOT NULL | FK |
+| quiz_id| integer | NOT NULL | FK |
 | card_number| integer| NOT NULL | |
 | question | string | NOT NULL| |
 | users_answer_mc| string | NULL| |
 | question | string | NULL| |
-| user_id | integer | NOT NULL | FK |
 | created_at | timestamp | NOT NULL | |
 | updated_at | timestamp | NOT NULL | |
-- a `Quiz` has many `Quiz_Card_Multiple_Choice`  
+- a `Quiz_Card` belongs to `user_id `  
+- a `Quiz_Card` belongs to `quiz_id`  
 
 ## Quiz_Card_Multiple_Choice
 | column name | data type | details | key |
 | ----------- | --------- | ------- | --- |
 | id | integer | NOT NULL | PK |
-| choices | string | NULL | |
-| correct_answer| boolean | NOT NULL | |
+| choice | string | NOT NULL | |
+| is_correct_choice| boolean | NOT NULL | |
 | quiz_card_id | integer | NOT NULL | FK |
 | created_at | timestamp | NOT NULL | |
 | updated_at | timestamp | NOT NULL | |
 
 ### SQLAlchemy Associations
-- a `Quiz_Card_Multiple_Choice` belongs to a `Quiz_Card`. 
+- a `Quiz_Card_Multiple_Choice` belongs to a `quiz_card_id `. 
 
 
 
@@ -65,27 +67,28 @@
 | column name | data type | details | key |
 | ----------- | --------- | ------- | --- |
 | id | integer | NOT NULL | PK |
-| answer | string | NULL | |
-| correct_answer| boolean | NOT NULL | |
+| answer | string | NOT NULL | |
+| correct_answer| string | NOT NULL | |
 | quiz_card_id | integer | NOT NULL | FK |
 | created_at | timestamp | NOT NULL | |
 | updated_at | timestamp | NOT NULL | |
 
 ### SQLAlchemy Associations
-- a `Quiz_Card_Multiple_Choice` belongs to a `Quiz_Card`. 
+- a `Quiz_Card_Multiple_Choice` belongs to a `quiz_card_id `. 
 
-## User_ans
+## User_Answer
 | column name | data type | details | key |
 | ----------- | --------- | ------- | --- |
 | id | integer | NOT NULL | PK |
-| card_number| integer| NOT NULL | |
-| question | string | NOT NULL| |
-| users_answer_mc| string | NULL| |
-| question | string | NULL| |
 | user_id | integer | NOT NULL | FK |
+| quiz_card_id | integer | NOT NULL | FK |
+| user_active_answer | integer| NULL | |
+| user_mc_answer | integer| NULL | |
 | created_at | timestamp | NOT NULL | |
 | updated_at | timestamp | NOT NULL | |
-- a `Quiz` has many `Quiz_Card_Multiple_Choice`  
+- a `User_Answer` belongs to `user_id `  
+- a `User_Answer` belongs to `quiz_card_id` 
+
 
 ## Follows 🤝
 | column name | data type | details | key |
