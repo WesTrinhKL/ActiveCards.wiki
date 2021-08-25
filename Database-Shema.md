@@ -53,8 +53,6 @@
 | quiz_id| integer | NOT NULL | FK |
 | card_number| integer| NOT NULL | |
 | question | string | NOT NULL| |
-| is_multiple_choice_optional | boolean | NOT NULL| |
-| is_frq_optional | boolean | NOT NULL| |
 | created_at | timestamp | NOT NULL | |
 | updated_at | timestamp | NOT NULL | |
 
@@ -115,6 +113,9 @@
 | user_previous_answer | integer| NULL | |
 | created_at | timestamp | NOT NULL | |
 | updated_at | timestamp | NOT NULL | |
+
+| is_multiple_choice_optional | boolean | NOT NULL| |
+| is_frq_optional | boolean | NOT NULL| |
 
 ## Follows 🤝
 | column name | data type | details | key |
