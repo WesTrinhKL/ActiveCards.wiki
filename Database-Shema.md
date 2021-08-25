@@ -11,7 +11,7 @@
 | updated_at | timestamp | NOT NULL | |
 
 
-## Categories 📁
+## Workspace 📁
 | column name | data type | details | key |
 | ----------- | --------- | ------- | --- |
 | id | integer | NOT NULL | PK |
@@ -19,7 +19,7 @@
 | name | string | NOT NULL | |
 | created_at | timestamp | NOT NULL | |
 | updated_at | timestamp | NOT NULL | |
-- a `Category ` belongs to `Users `  
+- a `Workspace` belongs to `Users `  
 
 
 ## Quiz_Directories 📁
@@ -28,10 +28,9 @@
 | id | integer | NOT NULL | PK |
 | user_id | integer | NOT NULL | FK |
 | name | string | NULL | |
-| category_id| integer | NOT NULL | FK |
+| workspace_id| integer | NOT NULL | FK |
 | created_at | timestamp | NOT NULL | |
-| updated_at | timestamp | NOT NULL | |
-
+| updated_at | timestamp | NOT NULL | | 
 
 
 ## Quiz_Templates (template) 🗒
